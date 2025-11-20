@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UESPI NOTÍCIAS</title>
+<style>
+body { margin:0; font-family: Arial, sans-serif; background:#f0f4ff; }
+header { background:#003366; color:white; padding:20px; text-align:center; border-bottom-left-radius:20px; border-bottom-right-radius:20px; box-shadow:0 4px 15px rgba(0,0,0,0.3);}
+header h1 { margin:0; font-size:28px; font-weight:bold; }
+nav { background:#0055aa; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:12px; border-radius:15px; margin:10px;}
+nav a { color:#fff; text-decoration:none; font-size:16px; padding:6px 12px; border-radius:8px; transition:0.3s; }
+nav a:hover { background:#cce0ff; color:#005bb5; }
+section { padding:40px 20px; max-width:1200px; margin:auto; }
+h2 { color:#003366; margin-bottom:20px; }
+p { color:#333; line-height:1.6; }
+.cards-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.card { background:white; box-shadow:0 6px 15px rgba(0,0,0,0.2); overflow:hidden; cursor:pointer; transition:0.3s; display:flex; flex-direction:column; align-items:center; }
+.card:hover { transform:scale(1.03); }
+.card img, .card video { width:100%; max-height:300px; object-fit:contain; margin-bottom:10px; }
+.card h3 { padding:0 12px; margin:0; color:#003366; text-align:center; }
+.card p { padding:0 12px 12px 12px; color:#333; font-size:14px; text-align:center; }
+footer { background:#003366; color:white; text-align:center; padding:20px; margin-top:40px; border-top-left-radius:20px; border-top-right-radius:20px; box-shadow:0 -4px 15px rgba(0,0,0,0.2);}
+input, textarea, select { width:100%; padding:10px; margin:5px 0 15px 0; border-radius:8px; border:1px solid #ccc; font-size:14px;}
+button { background:#0055aa; color:white; border:none; padding:10px 16px; border-radius:12px; cursor:pointer; transition:0.3s; }
+button:hover { background:#003366; }
+.admin-section { background:#e6f0ff; padding:20px; border-radius:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+.login-section { background:#e6f0ff; padding:30px; border-radius:20px; max-width:400px; margin:50px auto; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.2);}
+.login-section input { width:80%; margin-bottom:15px;}
+#destaqueHome { position:relative; height:300px; border-radius:20px; margin-bottom:40px; box-shadow:0 6px 20px rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; background:#ccc; overflow:hidden;}
+#destaqueHome h2 { color:white; background:rgba(0,0,0,0.5); padding:20px; border-radius:12px; text-align:center; max-width:90%; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>UESPI NOTÍCIAS</h1>
+</header>
+
+<nav>
+    <a href="#" onclick="showSection('home')">Início</a>
+    <a href="#" onclick="showSection('noticias')">Notícias</a>
+    <a href="#" onclick="showSection('eventos')">Eventos</a>
+    <a href="#" onclick="showSection('pesquisas')">Pesquisas</a>
+    <a href="#" onclick="showSection('bolsas')">Bolsas</a>
+    <a href="#" onclick="showSection('sobre')">Sobre</a>
+    <a href="#" onclick="showSection('contato')">Contato</a>
+    <a href="#" onclick="showAdminLogin()">Área ADM</a>
+</nav>
+
+<section id="home">
+    <div id="destaqueHome">
+        <h2>Bem-vindo ao UESPI NOTÍCIAS</h2>
+    </div>
+    <div class="cards-container" id="cardsHome"></div>
+</section>
+
+<section id="noticias" style="display:none;">
+    <h2>Últimas Notícias</h2>
+    <div class="cards-container" id="cardsNoticias"></div>
+</section>
+
+<section id="eventos" style="display:none;">
+    <h2>Eventos</h2>
+    <div class="cards-container" id="cardsEventos"></div>
+</section>
+
+<section id="pesquisas" style="display:none;">
+    <h2>Pesquisas</h2>
+    <div class="cards-container" id="cardsPesquisas"></div>
+</section>
+
+<section id="bolsas" style="display:none;">
+    <h2>Bolsas de Estudo</h2>
+    <div class="cards-container" id="cardsBolsas"></div>
+</section>
+
+<section id="sobre" style="display:none;">
+    <h2>Sobre o UESPI NOTÍCIAS</h2>
+    <p>Portal oficial de notícias da Universidade Estadual do Piauí, trazendo informações sobre cursos, eventos e pesquisas.</p>
+</section>
+
+<section id="contato" style="display:none;">
+    <h2>Contato</h2>
+    <p>Telefone: (86) 994546994</p>
+    <p>Endereço: UESPI CAMPO MAIOR</p>
+</section>
+
+<section id="loginADM" style="display:none;">
+    <div class="login-section">
+        <h2>Login ADM</h2>
+        <input type="text" id="userADM" placeholder="Usuário"><br>
+        <input type="password" id="senhaADM" placeholder="Senha"><br>
+        <button onclick="validarADM()">Entrar</button>
+    </div>
+</section>
+
+<section id="admin" style="display:none;">
+    <h2>Área do Administrador</h2>
+    <div class="admin-section">
+        <p>Envie uma nova notícia:</p>
+        <input type="text" id="tituloNoticia" placeholder="Título da notícia">
+        <textarea id="textoNoticia" rows="6" placeholder="Texto da notícia"></textarea>
+        <label for="arquivoNoticia">Selecione foto ou vídeo:</label>
+        <input type="file" id="arquivoNoticia" accept="image/*,video/*">
+        <label for="categoriaNoticia">Selecione a seção:</label>
+        <select id="categoriaNoticia">
+            <option value="home">Início</option>
+            <option value="noticias">Notícias</option>
+            <option value="eventos">Eventos</option>
+            <option value="pesquisas">Pesquisas</option>
+            <option value="bolsas">Bolsas de Estudo</option>
+        </select>
+        <button id="btnEnviarNoticia">Enviar Notícia</button>
+    </div>
+</section>
+
+<footer>
+    <span>© 2025 UESPI NOTÍCIAS — Todos os direitos reservados.</span>
+</footer>
+
+<script>
+// Sistema de exibição das seções
+function showSection(id){
+    ['home','noticias','eventos','pesquisas','bolsas','sobre','contato','admin','loginADM'].forEach(s=>document.getElementById(s).style.display='none');
+    document.getElementById(id).style.display='block';
+    if(noticias[id]) carregarNoticias(id);
+    if(id==='home') atualizarDestaqueHome();
+}
+
+function showAdminLogin(){
+    ['home','noticias','eventos','pesquisas','bolsas','sobre','contato','admin','loginADM'].forEach(s=>document.getElementById(s).style.display='none');
+    document.getElementById('loginADM').style.display='block';
+}
+
+// Login ADM
+function validarADM(){
+    const usuario = document.getElementById('userADM').value;
+    const senha = document.getElementById('senhaADM').value;
+    if(usuario==='admin' && senha==='1234'){
+        alert('Login realizado com sucesso!');
+        document.getElementById('userADM').value='';
+        document.getElementById('senhaADM').value='';
+        showSection('admin');
+    } else {
+        alert('Usuário ou senha incorretos!');
+    }
+}
+
+// Noticias
+let noticias = {home:[], noticias:[], eventos:[], pesquisas:[], bolsas:[]};
+
+function carregarNoticias(cat){
+    const container = document.getElementById('cards'+cat.charAt(0).toUpperCase()+cat.slice(1));
+    if(!container) return;
+    container.innerHTML='';
+    let lista = JSON.parse(localStorage.getItem('noticias_'+cat)) || [];
+    noticias[cat] = lista;
+    lista.forEach(n=>{
+        const div = document.createElement('div');
+        div.className='card';
+        if(n.mimetype.startsWith('video')){
+            div.innerHTML=`<video controls src="${n.arquivo}" style="width:100%; height:auto;"></video><h3>${n.titulo}</h3><p>${n.texto}</p>`;
+        } else {
+            div.innerHTML=`<img src="${n.arquivo}"><h3>${n.titulo}</h3><p>${n.texto}</p>`;
+        }
+        container.appendChild(div);
+    });
+}
+
+// Destaque home
+function atualizarDestaqueHome(){
+    const destaque = document.getElementById('destaqueHome');
+    let lista = JSON.parse(localStorage.getItem('noticias_home')) || [];
+    if(lista.length>0){
+        const n = lista[0];
+        if(n.mimetype.startsWith('video')){
+            destaque.innerHTML=`<video controls src="${n.arquivo}" style="width:100%; height:100%; object-fit:cover;"></video><h2>${n.titulo}</h2>`;
+        } else {
+            destaque.style.background=`url('${n.arquivo}') center/cover no-repeat`;
+            destaque.innerHTML=`<h2>${n.titulo}</h2>`;
+        }
+    } else {
+        destaque.style.background="#ccc";
+        destaque.innerHTML=`<h2>Bem-vindo ao UESPI NOTÍCIAS</h2>`;
+    }
+}
+
+// Enviar notícia
+document.getElementById('btnEnviarNoticia').addEventListener('click', ()=>{
+    const titulo = document.getElementById('tituloNoticia').value;
+    const texto = document.getElementById('textoNoticia').value;
+    const categoria = document.getElementById('categoriaNoticia').value;
+    const arquivo = document.getElementById('arquivoNoticia').files[0];
+
+    if(!titulo || !texto || !arquivo){
+        alert('Preencha todos os campos e selecione um arquivo!');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e){
+        let lista = JSON.parse(localStorage.getItem('noticias_'+categoria)) || [];
+        lista.unshift({titulo, texto, arquivo:e.target.result, mimetype:arquivo.type});
+        localStorage.setItem('noticias_'+categoria, JSON.stringify(lista));
+        document.getElementById('tituloNoticia').value='';
+        document.getElementById('textoNoticia').value='';
+        document.getElementById('arquivoNoticia').value='';
+        alert('Notícia publicada com sucesso!');
+        showSection(categoria);
+    }
+    reader.readAsDataURL(arquivo);
+});
+
+// Inicializar
+['home','noticias','eventos','pesquisas','bolsas'].forEach(cat=>carregarNoticias(cat));
+atualizarDestaqueHome();
+</script>
+
+</body>
+</html>
